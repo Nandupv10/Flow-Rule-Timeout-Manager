@@ -1,53 +1,57 @@
-# Flow Rule Timeout Manager
-## 📌 Problem Statement
+Flow Rule Timeout Manager
+📌 Problem Statement
 
-To implement timeout-based flow rule management in Software Defined Networking.
+To implement timeout-based flow rule management in Software Defined Networking using an OpenFlow controller.
 
-## 🎯 Objective
+🎯 Objective
+Configure idle timeout and hard timeout
+Automatically remove expired flow rules
+Demonstrate flow lifecycle (install → expire → reinstall)
+⚙️ Tools Used
+Ubuntu 22.04
+Mininet
+POX Controller
+OpenFlow Protocol
+🧩 Topology
 
-* Configure idle timeout and hard timeout
-* Remove expired flow rules
-* Demonstrate lifecycle of flow entries
+Single switch with 2 hosts (h1, h2) connected to switch s1.
 
-## ⚙️ Tools Used
+🚀 Steps to Run
 
-* Ubuntu 22.04
-* Mininet
-* Ryu Controller
+1. Start Controller
 
-## 🧩 Topology
+cd pox
+./pox.py log.level --DEBUG timeout_controller
 
-Single switch with 3 hosts.
+2. Start Mininet
 
-## 🚀 Steps to Run
+sudo mn --topo single,2 --controller=remote,ip=127.0.0.1,port=6633
 
-1. Start controller:
-   ryu-manager timeout_controller.py
+3. Test Connectivity
 
-2. Start Mininet:
-   sudo mn --topo single,3 --controller remote
+pingall
 
-3. Test connectivity:
-   pingall
+4. Check Flow Rules
 
-4. Check flow rules:
-   sh ovs-ofctl dump-flows s1
-
-## 🔬 Observations
-
-* Flow rules are created when traffic starts
-* Flow rules are removed after timeout
-* New rules are created again when traffic resumes
-
-## 📸 Screenshots
+sh ovs-ofctl dump-flows s1
+🔬 Observations
+Flow rules are installed when traffic is initiated
+Flow rules expire after idle timeout
+Controller logs show flow removal events
+New flow rules are dynamically reinstalled when traffic resumes
+📸 Screenshots
 
 Included in repository:
 
-* Controller running
-* pingall result
-* Flow table before timeout
-* Flow table after timeout
+Controller running (POX logs)
+Mininet topology
+pingall result
+Flow table with timeout values
+Timeout proof (flow expired + reinstalled)
+✅ Conclusion
 
-## ✅ Conclusion
+Timeout-based flow management ensures:
 
-Timeout-based flow management ensures efficient use of switch memory and dynamic network behavior.
+Efficient utilization of switch memory
+Removal of stale flow entries
+Dynamic and adaptive network behavior
