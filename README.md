@@ -3,10 +3,11 @@ Flow Rule Timeout Manager
 
 To implement timeout-based flow rule management in Software Defined Networking using an OpenFlow controller.
 
-🎯 Objective
+🎯 Objective:
 Configure idle timeout and hard timeout
 Automatically remove expired flow rules
 Demonstrate flow lifecycle (install → expire → reinstall)
+
 ⚙️ Tools Used
 Ubuntu 22.04
 Mininet
